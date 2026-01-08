@@ -1,0 +1,53 @@
+.account-settings-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+  position: relative;
+  z-index: 1;
+}
+
+.account-settings-card h2 {
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.account-settings-card .form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.account-settings-page {
+  min-height: 100vh; // ocupa a tela inteira
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 60px;
+
+  /* BACKGROUND COM IMAGEM */
+  background-image: image-url("plating.jpg");
+  background-size: cover;        // cobre toda a tela
+  background-position: center;   // centraliza
+  background-repeat: no-repeat;
+
+  /* overlay para legibilidade */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 0;
+  }
+
+  position: relative;
+
+  .account-settings-card .form-group {
+  margin-bottom: 20px; // antes estava menor (~12–16px)
+}
+
+}

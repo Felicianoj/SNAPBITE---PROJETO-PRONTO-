@@ -1,0 +1,374 @@
+@import "config/fonts";
+@import "config/colors";
+@import "config/bootstrap_variables";
+
+// External libraries
+@import "bootstrap";
+@import "font-awesome";
+
+// Your CSS partials
+@import "components/index";
+@import "pages/index";
+@import "components/categories";
+@import "components/buttons";
+@import "pages/explore";
+@import "pages/profile";
+@import "pages/account_settings";
+
+
+
+
+/* Design Tokens */
+:root {
+  --sb-red: #F83B2F;
+  --sb-dark-gray: #3A3A3C;
+  --sb-white-text: #FBFBF1;
+  --sb-hover-blue: #05627A;
+}
+
+
+body {
+  font-family: "Outfit", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #2A2A2A;
+}
+
+h1, .h1 { font-weight: 700; font-size: 2rem; }
+h2, .h2 { font-weight: 600; font-size: 1.6rem; }
+h3, .h3 { font-weight: 600; font-size: 1.4rem; }
+h4, .h4 { font-weight: 500; font-size: 1.2rem; }
+
+p, .btn, .form-label, .form-control, .nav-link {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+/* Responsividade tipográfica */
+@media (max-width: 768px) {
+  h1, .h1 { font-size: 1.6rem; }
+  h2, .h2 { font-size: 1.4rem; }
+  h3, .h3 { font-size: 1.25rem; }
+  h4, .h4 { font-size: 1.1rem; }
+  p, .btn, .nav-link { font-size: 0.9rem; }
+}
+
+/*  BOTÕES  */
+
+.btn {
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  font-weight: 600 !important;
+}
+
+.btn-outline-secondary {
+  border-width: 2px;
+}
+
+.preview-thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Botões ativos SnapBite */
+.btn-danger,
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+  background-color: var(--sb-red) !important;
+  border-color: var(--sb-red) !important;
+  color: var(--sb-white-text) !important;
+}
+
+/* Check-in & Menu Time (estados via Stimulus) */
+.checkin-btn.active,
+.menu-time-btn.active {
+  background-color: var(--sb-red) !important;
+  border-color: var(--sb-red) !important;
+  color: var(--sb-white-text) !important;
+}
+
+.checkin-btn.active:hover,
+.menu-time-btn.active:hover {
+  background-color: #F83B2F !important;
+  border-color: #F83B2F !important;
+  color: var(--sb-white-text) !important;
+
+}
+
+.checkin-btn.checkin-active {
+  background-color: #F83B2F;
+  border-color: #F83B2F;
+  color: #fff;
+}
+
+.publish-btn {
+  background-color: var(--sb-red) !important;
+  border-color: var(--sb-red) !important;
+  color: var(--sb-white-text) !important;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.publish-btn:hover:enabled,
+.publish-btn:focus:enabled {
+  background-color: #F83B2F !important;
+  border-color: #F83B2F !important;
+  color: var(--sb-white-text) !important;
+}
+
+.publish-btn:disabled {
+  background-color: #ccc !important;
+  border-color: #ccc !important;
+  color: #666 !important;
+}
+
+/*  STARS  */
+
+.rating-stars i {
+  font-size: 1.35rem;
+  cursor: pointer;
+  transition: transform .15s, color .12s;
+  color: #F83B2F;
+}
+
+.rating-stars i.selected,
+.rating-stars i:hover {
+  transform: scale(1.15);
+  color: var(--sb-red) !important;
+}
+
+/*  CARDS  */
+
+/* Create Post Card */
+.create-post-card {
+  border-radius: 28px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+.menu-time-btn.active {
+  background-color: var(--sb-red) !important;
+  border-color: var(--sb-red) !important;
+  color: var(--sb-white-text) !important;
+}
+
+.menu-time-btn.active:hover {
+  background-color: #d22e23 !important;
+}
+
+
+
+/*  SNAPBITE INPUTS  */
+
+.upload-box {
+  width: 100%;
+  height: 150px;
+  background-color: #ffffff;
+  border: 2px dashed #d6d6d6;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.upload-box:hover {
+  border-color: var(--sb-red);
+  background-color: rgba(248, 59, 47, 0.06);
+}
+
+.upload-box i {
+  color: #a5a5a5;
+}
+
+/* Restaurante Select */
+.restaurant-select-wrapper {
+  position: relative;
+}
+
+.restaurant-select {
+  padding-left: 2.2rem !important;
+  border: 2px solid #d6d6d6 !important;
+  border-radius: 14px !important;
+  height: 52px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.restaurant-select:focus {
+  border-color: var(--sb-red) !important;
+  box-shadow: 0 0 0 0.15rem rgba(248, 59, 47, 0.25);
+}
+
+.restaurant-select:hover {
+  border-color: var(--sb-red) !important;
+}
+
+.restaurant-select-wrapper i {
+  left: 14px;
+  pointer-events: none;
+}
+
+.explore-page {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Container e Paleta */
+:root {
+  --bg-color: #FBFBF1;
+  --primary-color: #F83B2F;
+  --card-bg: #FFFFFF;
+}
+
+.followers-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Título */
+.header-section h1 {
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.5px;
+}
+
+.header-section span {
+  color: var(--primary-color);
+}
+
+.header-section {
+  max-width: 800px; /* Mesma largura da lista de usuários */
+  margin: 0 auto 2rem auto; /* Centraliza e dá espaço para os cards abaixo */
+  text-align: center; /* Mantém o texto alinhado à esquerda dentro dos 800px */
+}
+
+/* Grid de Cards */
+.followers-grid {
+  display: flex;
+  flex-direction: column; /* Força um embaixo do outro */
+  gap: 1rem;
+  max-width: 800px;       /* Limita a largura para não esticar demais na tela de 1200px */
+  margin: 0 auto;         /* Centraliza a lista na tela */
+}
+
+
+.follower-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  width: 100%;
+}
+
+.follower-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.06);
+}
+
+/* Avatar e Texto */
+.follower-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.follower-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.placeholder-avatar {
+  background-color: #f0f0f0;
+}
+
+.follower-name {
+  display: block;
+  font-weight: 700;
+  color: #222;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+/* Badges de Categoria */
+.badge-role {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.role-restaurante {
+  background-color: #fff0ef;
+  color: var(--primary-color);
+}
+
+.role-cliente {
+  background-color: #f4f4f4;
+  color: #777;
+}
+
+/* Botão Deixar de Seguir */
+.btn-unfollow {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  color: #999;
+  border: 1.5px solid #eee;
+  transition: all 0.2s;
+}
+
+.btn-unfollow:hover {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.btn-follow {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  color: #999;
+  border: 1.5px solid #eee;
+  transition: all 0.2s;
+}
+
+.btn-follow:hover {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* Estado Vazio */
+.empty-state {
+  text-align: center;
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  border: 2px dashed #eee;
+}
